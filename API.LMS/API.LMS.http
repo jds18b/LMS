@@ -1,0 +1,92 @@
+@API.LMS_HostAddress = http://localhost:5262
+
+GET {{API.LMS_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
+
+POST {{API.LMS_HostAddress}}/students
+Content-Type: application/json
+
+{
+  "Name" : "Another Student",
+  "Code" : "as26",
+  "Classification" : "Freshman"
+}
+
+###
+
+@id=4
+DELETE {{API.LMS_HostAddress}}/students/{{id}}
+
+###
+
+GET {{API.LMS_HostAddress}}/students
+
+###
+
+POST {{API.LMS_HostAddress}}/students
+Content-Type: application/json
+
+{
+  //Student
+}
+
+###
+
+POST {{API.LMS_HostAddress}}/courses
+Content-Type: application/json
+
+{
+  "id": 2,
+  "code": "COR1002",
+  "name": "Intro to Courses",
+  "description": "Properties of courses, course enrollement and management, etc.",
+  "season": 1,
+  "year": 2026,
+  "modules" : [{
+    "content" : ["A course has a list of students", "A course has a list of modules", "A course has a list of assignments"]
+  }]
+}
+
+###
+
+@id=2
+DELETE {{API.LMS_HostAddress}}/courses?id={{id}}
+
+###
+
+GET {{API.LMS_HostAddress}}/courses
+
+###
+
+@courseId=1
+POST {{API.LMS_HostAddress}}/courses/{{courseId}}/roster
+Content-Type: application/json
+
+3
+
+###
+
+@studentId=3
+DELETE {{API.LMS_HostAddress}}/courses/{{courseId}}/roster/{{studentId}}
+
+###
+
+POST {{API.LMS_HostAddress}}/courses/{{courseId}}/modules
+Content-Type: application/json
+
+{
+  "id": 2,
+  "content": [
+    "This is a test content",
+    "This is some more content"
+  ]
+}
+
+###
+
+@moduleId=3
+DELETE {{API.LMS_HostAddress}}/courses/{{courseId}}/modules/{{moduleId}}
+
+###

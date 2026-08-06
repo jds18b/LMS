@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="../Library.LMS/Library.LMS.csproj" />
+  <Project Path="API.LMS.csproj" />
+</Solution>

@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MAUI.LMS.Views.TeacherCourseView"
+             xmlns:vm="clr-namespace:MAUI.LMS.ViewModels"
+             Title="TeacherCourseView"
+             NavigatedTo="ContentPage_NavigatedTo">
+    <VerticalStackLayout>
+        <Grid ColumnDefinitions="auto, *">
+            <Button Grid.Column="0" Text="Go Back" Clicked="OnBackClicked" />
+        </Grid>
+        <Label 
+            Text="{Binding Name, StringFormat='Teacher page for {0}'}"
+            VerticalOptions="Center" 
+            HorizontalOptions="Center" />
+
+        <Grid ColumnDefinitions="auto, auto, *" >
+            <Button Grid.Column="0" Text="Manage Modules" Clicked="OnModulesClicked" />
+            <Button Grid.Column="1" Text="Manage Roster" Clicked="OnRosterClicked" />
+        </Grid>
+
+        <Label Text="Module management:" IsVisible="{Binding IsModulesSelected}" />
+        <CollectionView
+            ItemsSource="{Binding Modules}" IsVisible="{Binding IsModulesSelected}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border>
+                        <VerticalStackLayout>
+                            <CollectionView ItemsSource="{Binding Content}" >
+                                <CollectionView.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid ColumnDefinitions="auto, *, auto">
+                                            <Label Grid.Column="0" Text="{Binding Text}" VerticalTextAlignment="Center" 
+                                                 IsVisible="{Binding IsNotEditing}">
+                                                <Label.GestureRecognizers>
+                                                    <TapGestureRecognizer Command="{Binding StartEdit}" />
+                                                </Label.GestureRecognizers>
+                                            </Label>
+
+                                            <Entry Grid.Column="0" Text="{Binding Text}" IsVisible="{Binding IsEditing}"
+                                                Completed="Entry_Completed"
+                                                Unfocused="Entry_Unfocused" />
+
+                                            <Button Grid.Column="2" Text="X" BackgroundColor="Red"
+                                                    Command="{Binding Source={RelativeSource AncestorType={x:Type vm:ModuleViewModel}}, Path=DeleteContentCommand}"
+                                                    CommandParameter="{Binding .}" />
+                                        </Grid>
+                                    </DataTemplate>
+                                </CollectionView.ItemTemplate>
+                            </CollectionView>
+                            <Grid ColumnDefinitions="auto, auto, auto, *">
+                                <Button Grid.Column="0" Text="Save Changes" Command="{Binding SaveCommand}" >
+                                    <Button.Triggers>
+                                        <Trigger TargetType="Button" Property="IsPressed" Value="True">
+                                            <Setter Property="Scale" Value="0.95" />
+                                            <Setter Property="Opacity" Value="0.8" />
+                                        </Trigger>
+                                    </Button.Triggers>
+                                </Button>
+                                <Button Grid.Column="1" Text="Add Content" Command="{Binding AddContentCommand}" />
+                                <Button Grid.Column="2" Text="Delete Module" BackgroundColor="Red" Command="{Binding DeleteModuleCommand}" Clicked="OnDeleteModuleClicked"/>
+                            </Grid>
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+        <Grid ColumnDefinitions="auto, *" IsVisible="{Binding IsModulesSelected}" >
+            <Button Grid.Column="0" Text="Add Module" Clicked="OnAddModuleClicked" />
+        </Grid>
+
+        <Label Text="Roster management:" IsVisible="{Binding IsRosterSelected}" />
+        <CollectionView
+            ItemsSource="{Binding Roster}" IsVisible="{Binding IsRosterSelected}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid ColumnDefinitions="auto, *, auto">
+                        <Label VerticalTextAlignment="Center" Grid.Column="0" Text="{Binding Name}" />
+                        <Button Grid.Column="2" Text="Unenroll" BackgroundColor="Red" Command="{Binding UnenrollCommand}" Clicked="RefreshList"/>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+        <Button Margin="50, 0" Text="Enroll Student" Clicked="OnEnrollClicked" IsVisible="{Binding IsRosterSelected}" />
+
+    </VerticalStackLayout>
+</ContentPage>

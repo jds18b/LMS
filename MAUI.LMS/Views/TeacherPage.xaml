@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MAUI.LMS.Views.TeacherPage"
+             Title="Teacher Main Page"
+             NavigatedTo="ContentPage_NavigatedTo">
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="30,0"
+            Spacing="25">
+            <Grid ColumnDefinitions="auto,*">
+                <Button
+                    Text="Return to Main Menu"
+                    Clicked="ReturnToMenuClicked" />
+            </Grid>
+
+            <Label 
+                Text="Manage students"
+                VerticalOptions="Center" 
+                HorizontalOptions="Center" />
+
+            <CollectionView
+                ItemsSource="{Binding Students}"
+                SelectionMode="None">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid ColumnDefinitions="auto,*,auto, auto">
+                            <Label Grid.Column="0" Text="{Binding Name}" />
+                            <Button Text="Edit" Grid.Column="2" Command="{Binding EditCommand}" />
+                            <Button Text="Delete" BackgroundColor="Red" Grid.Column="3" Command="{Binding DeleteCommand}" Clicked="RefreshList" />
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Button
+                Text="Create Student"
+                Clicked="AddStudentClicked" />
+
+            <Label 
+                Text="Manage courses"
+                VerticalOptions="Center" 
+                HorizontalOptions="Center" />
+
+            <SearchBar Placeholder="Search by semester" SearchButtonPressed="FilterBySemester" Text="{Binding SemesterSearchString}" />
+            <CollectionView
+                ItemsSource="{Binding Courses}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid ColumnDefinitions="*, 2*, *, 4*, *, *">
+                            <Label Grid.Column="0" Text="{Binding Model.Code}" />
+                            <Label Grid.Column="1" Text="{Binding Name}" />
+                            <Label Grid.Column="2" Text="{Binding Model.Semester}" />
+                            <Button Grid.Column="4" Text="Go To Page" Command="{Binding GoToPageCommand}" />
+                            <Button Grid.Column="5" Text="Edit Details" Command="{Binding EditCommand}" />
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+            <Button Text="Add Course" Clicked="AddCourseClicked" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

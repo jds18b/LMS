@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="CLI.LMS/CLI.LMS.csproj" />
+  <Project Path="Library.LMS/Library.LMS.csproj" />
+  <Project Path="MAUI.LMS/MAUI.LMS.csproj" Id="884c5bf7-8231-40e2-b51b-6a88185e969f" />
+</Solution>

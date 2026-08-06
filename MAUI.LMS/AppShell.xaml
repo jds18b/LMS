@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="MAUI.LMS.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:MAUI.LMS"
+    xmlns:views="clr-namespace:MAUI.LMS.Views"
+    Title="MAUI.LMS">
+
+    <ShellContent
+        Title="Home"
+        ContentTemplate="{DataTemplate local:MainPage}"
+        Route="MainPage" />
+    
+    <ShellContent
+        Title="Student Main Page"
+        ContentTemplate="{DataTemplate views:StudentPage}"
+        Route="StudentPage" />
+    
+    <ShellContent
+        Title="Teacher Main Page"
+        ContentTemplate="{DataTemplate views:TeacherPage}"
+        Route="TeacherPage" />
+
+    <ShellContent
+        Title="Student Couse List"
+        ContentTemplate="{DataTemplate views:StudentHomeView}"
+        Route="StudentHome"
+        FlyoutItemIsVisible="False"/>
+
+    <ShellContent
+        Title="Student Details"
+        ContentTemplate="{DataTemplate views:EditStudentView}"
+        Route="EditStudent"
+        FlyoutItemIsVisible="False"/>
+
+    <ShellContent
+        Title="Course Details"
+        ContentTemplate="{DataTemplate views:EditCoursePage}"
+        Route="EditCourse"
+        FlyoutItemIsVisible="False" />
+
+    <ShellContent
+        Title="Course Page"
+        ContentTemplate="{DataTemplate views:TeacherCourseView}"
+        Route="TeacherCourse"
+        FlyoutItemIsVisible="False" />
+
+    <ShellContent
+        Title="Enroll Student"
+        ContentTemplate="{DataTemplate views:EnrollStudentView}"
+        Route="EnrollStudent"
+        FlyoutItemIsVisible="False" />
+
+</Shell>
